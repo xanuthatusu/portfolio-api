@@ -1,6 +1,0 @@
-bin/
-.env
-*.exe
-*.test
-*.out
-vendor/
