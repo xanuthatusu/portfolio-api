@@ -5,7 +5,7 @@ version: '3'
 dotenv: ['.env']
 
 vars:
-  GREETING: Hello, world!
+  BASE_URL: '{{.BASE_URL | default "http://localhost:8080"}}'
 
 tasks:
   run:

@@ -5,11 +5,12 @@ import (
 	"net/http"
 
 	"github.com/xanuthatusu/portfolio-api/internal/config"
+	"github.com/xanuthatusu/portfolio-api/internal/sqlc"
 )
 
 func loggerMiddleware(next http.Handler, logger *slog.Logger) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		logger.Debug("request received", "method", r.Method, "path", r.URL.Path)
+		logger.Info("request received", "method", r.Method, "path", r.URL.Path)
 		next.ServeHTTP(w, r)
 	})
 }
@@ -17,10 +18,10 @@ func loggerMiddleware(next http.Handler, logger *slog.Logger) http.Handler {
 func NewServer(
 	logger *slog.Logger,
 	config *config.Config,
-	notesStore *notesStore,
+	queries *sqlc.Queries,
 ) http.Handler {
 	mux := http.NewServeMux()
-	addRoutes(mux, logger, config, notesStore)
+	addRoutes(mux, logger, config, queries)
 
 	var handler http.Handler = mux
 
