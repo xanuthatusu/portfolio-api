@@ -19,6 +19,11 @@ FROM notes
 WHERE user_id = $1
 ORDER BY updated_at DESC;
 
+-- name: CreateNote :one
+INSERT INTO notes (user_id, title, body)
+VALUES ($1, $2, $3)
+RETURNING note_id, user_id, title, body, created_at, updated_at;
+
 -- name: CreateRefreshToken :one
 INSERT INTO refresh_tokens (user_id, token, user_agent, ip_address, expires_at)
 VALUES ($1, $2, $3, $4, $5)

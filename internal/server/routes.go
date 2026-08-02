@@ -203,10 +203,31 @@ func addRoutes(
 				writeError(logger, w, err, "error getting notes", http.StatusInternalServerError)
 				return
 			}
-
-			logger.Info("user_id", "user_id", userID, "notes", notes)
-
 			json.NewEncoder(w).Encode(notes)
+
+		case http.MethodPost:
+			body, err := io.ReadAll(r.Body)
+			if err != nil {
+				writeError(logger, w, err, "error reading body", http.StatusInternalServerError)
+				return
+			}
+
+			var note sqlc.CreateNoteParams
+			err = json.Unmarshal(body, &note)
+			if err != nil {
+				writeError(logger, w, err, "error unmarshaling body", http.StatusBadRequest)
+				return
+			}
+
+			note.UserID = r.Context().Value("user_id").(uuid.UUID)
+
+			noteRow, err := queries.CreateNote(r.Context(), note)
+			if err != nil {
+				writeError(logger, w, err, "error creating note", http.StatusInternalServerError)
+				return
+			}
+
+			json.NewEncoder(w).Encode(noteRow)
 		}
 	}))
 }
