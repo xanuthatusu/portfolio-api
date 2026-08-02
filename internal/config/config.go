@@ -58,5 +58,6 @@ func NewConfig(logger *slog.Logger) (*Config, error) {
 		DbUser:     getEnvWithDefault("DB_USER", "postgres"),
 		DbPassword: getEnvWithDefault("DB_PASSWORD", "postgres"),
 		DbName:     getEnvWithDefault("DB_NAME", "general"),
+		JwtSecret:  getEnvWithDefault("JWT_SECRET", ""),
 	}, nil
 }

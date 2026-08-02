@@ -13,6 +13,12 @@ SELECT user_id, email, created_at, updated_at
 FROM users
 WHERE user_id = $1;
 
+-- name: ListNotesByUserID :many
+SELECT note_id, user_id, title, body, created_at, updated_at
+FROM notes
+WHERE user_id = $1
+ORDER BY updated_at DESC;
+
 -- name: CreateRefreshToken :one
 INSERT INTO refresh_tokens (user_id, token, user_agent, ip_address, expires_at)
 VALUES ($1, $2, $3, $4, $5)

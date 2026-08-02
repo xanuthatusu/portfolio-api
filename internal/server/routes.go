@@ -14,9 +14,10 @@ import (
 	"net/netip"
 	"time"
 
+	"github.com/golang-jwt/jwt/v5"
+	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/golang-jwt/jwt/v5"
 	"github.com/xanuthatusu/portfolio-api/internal/config"
 	"github.com/xanuthatusu/portfolio-api/internal/sqlc"
 )
@@ -188,8 +189,24 @@ func addRoutes(
 				"access_token":  tokenString,
 				"refresh_token": refreshToken,
 				"token_type":    "Bearer",
-				"expires_in":    time.Until(expiresAt).Seconds(),
+				"expires_in":    time.Until(claims.ExpiresAt.Time).Seconds(),
 			})
 		}
 	})
+
+	mux.HandleFunc("/user/notes", requireAuth(logger, config, func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			userID := r.Context().Value("user_id").(uuid.UUID)
+			notes, err := queries.ListNotesByUserID(r.Context(), userID)
+			if err != nil {
+				writeError(logger, w, err, "error getting notes", http.StatusInternalServerError)
+				return
+			}
+
+			logger.Info("user_id", "user_id", userID, "notes", notes)
+
+			json.NewEncoder(w).Encode(notes)
+		}
+	}))
 }
