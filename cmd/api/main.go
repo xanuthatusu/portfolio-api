@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/xanuthatusu/portfolio-api/internal/config"
+	"github.com/xanuthatusu/portfolio-api/internal/db"
 	"github.com/xanuthatusu/portfolio-api/internal/server"
 )
 
@@ -28,10 +29,16 @@ func run(ctx context.Context, w io.Writer, args []string) error {
 		return err
 	}
 
+	database := db.NewDatabase(logger, config)
+	if err := database.Connect(ctx); err != nil {
+		return err
+	}
+	defer database.Close()
+
 	handler := server.NewServer(
 		logger,
 		config,
-		nil,
+		database.Queries,
 	)
 
 	httpServer := &http.Server{

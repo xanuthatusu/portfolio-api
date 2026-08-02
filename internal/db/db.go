@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/xanuthatusu/portfolio-api/internal/config"
-	"github.com/xanuthatusu/portfolio-api/sqlc"
+	"github.com/xanuthatusu/portfolio-api/internal/sqlc"
 )
 
 //go:embed migrations/*.sql
