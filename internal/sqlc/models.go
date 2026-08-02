@@ -36,7 +36,7 @@ type RefreshToken struct {
 type User struct {
 	UserID       uuid.UUID `json:"user_id"`
 	Email        string    `json:"email"`
-	PasswordHash string    `json:"password_hash"`
+	PasswordHash string    `json:"password"`
 	CreatedAt    time.Time `json:"created_at"`
 	UpdatedAt    time.Time `json:"updated_at"`
 }

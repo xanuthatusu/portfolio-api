@@ -18,6 +18,7 @@ type Config struct {
 	DbUser     string
 	DbPassword string
 	DbName     string
+	JwtSecret  string
 }
 
 func getEnvWithDefault(key, defaultValue string) string {

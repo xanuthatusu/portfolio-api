@@ -61,7 +61,7 @@ RETURNING user_id, email, created_at, updated_at
 
 type CreateUserParams struct {
 	Email        string `json:"email"`
-	PasswordHash string `json:"password_hash"`
+	PasswordHash string `json:"password"`
 }
 
 type CreateUserRow struct {

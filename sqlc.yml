@@ -15,3 +15,5 @@ sql:
             go_type: "github.com/google/uuid.UUID"
           - db_type: "timestamptz"
             go_type: "time.Time"
+          - column: "users.password_hash"
+            go_struct_tag: 'json:"password"'
