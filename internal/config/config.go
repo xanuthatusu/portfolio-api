@@ -4,6 +4,8 @@ import (
 	"log/slog"
 	"os"
 	"strconv"
+
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -28,6 +30,11 @@ func getEnvWithDefault(key, defaultValue string) string {
 // TODO: we should be able to pass in a file path of a config file (json, env, yaml)
 // priority is: file > env > default
 func NewConfig(logger *slog.Logger) (*Config, error) {
+	if err := godotenv.Load(); err != nil {
+		logger.Error("error loading .env file", "error", err)
+		return nil, err
+	}
+
 	httpPort, err := strconv.Atoi(getEnvWithDefault("HTTP_PORT", "8080"))
 	if err != nil {
 		logger.Error("error converting HTTP_PORT to int", "error", err)

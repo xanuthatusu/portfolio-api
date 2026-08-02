@@ -2,6 +2,8 @@
 
 version: '3'
 
+dotenv: ['.env']
+
 vars:
   GREETING: Hello, world!
 
@@ -10,6 +12,22 @@ tasks:
     desc: "Starts the API"
     cmds:
       - go run cmd/api/main.go
+
+  migrate:up:
+    desc: "run the migrate cmd"
+    cmds:
+      - go run cmd/migrate/main.go up
+
+  db:connect:
+    desc: "Connects to the database"
+    interactive: true
+    env:
+      PGSSLMODE: require
+      PGPASSWORD:
+        sh: aws rds generate-db-auth-token --profile needle --hostname {{.DB_HOST}} --port {{.DB_PORT}} --region us-east-1 --username postgres
+    cmds:
+      - psql -h {{.DB_HOST}} -p {{.DB_PORT}} -U postgres -d {{.DB_NAME}}
+
   default:
     desc: Print a greeting message
     cmds:

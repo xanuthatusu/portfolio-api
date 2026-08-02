@@ -1,3 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS "citext";
+
 CREATE TABLE IF NOT EXISTS users (
   user_id       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email         CITEXT      NOT NULL UNIQUE,
